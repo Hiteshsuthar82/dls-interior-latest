@@ -1,7 +1,0 @@
-{
-  "name": "dls-interior-site",
-  "private": true,
-  "scripts": {
-    "start": "node serve.js"
-  }
-}

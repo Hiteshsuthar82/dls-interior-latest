@@ -1,0 +1,15 @@
+/* Brand logo sizes */
+
+.site-shell .site-header .brand-logo-image {
+  width: 168px;
+}
+
+.site-shell .site-footer .brand-logo-image {
+  width: 190px;
+}
+
+@media (max-width: 800px) {
+  .site-shell .site-header .brand-logo-image {
+    width: 132px;
+  }
+}

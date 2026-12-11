@@ -1,0 +1,10 @@
+{
+  "name": "dls-interior-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DLS Interior — architectural craft & bespoke furniture studio website",
+  "scripts": {
+    "start": "node server.js",
+    "topo": "node scripts/make-topo-lines.js"
+  }
+}
