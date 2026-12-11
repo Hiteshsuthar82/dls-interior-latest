@@ -1,0 +1,26 @@
+/* DLS Interiors logo lockup (icon + wordmark + tagline) */
+
+.site-shell .brand-mark .brand-logo-image {
+  width: 168px;
+  height: auto;
+}
+
+.site-shell .site-footer .brand-mark .brand-logo-image,
+.site-shell footer .brand-mark .brand-logo-image {
+  width: 200px;
+}
+
+@media (max-width: 800px) {
+  .site-shell .brand-mark .brand-logo-image {
+    width: 138px;
+  }
+
+  body.menu-open .site-header .brand-mark {
+    position: relative;
+    z-index: 130;
+  }
+
+  .site-shell footer .brand-mark .brand-logo-image {
+    width: 170px;
+  }
+}

@@ -1,0 +1,214 @@
+/* Home — Our clients: professional logo marquee */
+
+.clients-section {
+  background: var(--paper, #e9e4da);
+  padding: 72px 0 64px !important;
+  overflow: hidden;
+}
+
+.clients-section > div {
+  /* Reveal wrapper */
+}
+
+.clients-section .eyebrow {
+  padding: 0 10vw;
+  margin-bottom: 18px;
+}
+
+.clients-section .client-intro {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.4fr) minmax(220px, 0.7fr);
+  gap: 32px 64px;
+  align-items: end;
+  padding: 0 10vw !important;
+  margin: 0 0 36px;
+}
+
+.clients-section .client-intro h2 {
+  font: 400 clamp(30px, 3.2vw, 46px) / 1.15 var(--heading-font, "Marcellus", serif) !important;
+  letter-spacing: 0.005em;
+  margin: 0 !important;
+  max-width: 16ch;
+  color: var(--ink, #171513);
+}
+
+.clients-section .client-intro p {
+  margin: 0 !important;
+  max-width: 280px !important;
+  font-size: 13px !important;
+  line-height: 1.75 !important;
+  color: #6f6961 !important;
+  justify-self: end;
+}
+
+.clients-section .client-list {
+  display: none !important;
+}
+
+.clients-marquee {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 8px 0 4px;
+  overflow: hidden;
+  background: transparent;
+  border: 0;
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 5%,
+    #000 95%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 5%,
+    #000 95%,
+    transparent 100%
+  );
+}
+
+.clients-marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: clientsMarquee 36s linear infinite;
+  will-change: transform;
+}
+
+.clients-marquee:hover .clients-marquee-track {
+  animation-play-state: paused;
+}
+
+.clients-marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+}
+
+.clients-marquee-item {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 200px;
+  height: 112px;
+  padding: 22px 28px;
+  box-sizing: border-box;
+  background: #f7f4ee;
+  border: 1px solid rgba(23, 21, 19, 0.08);
+  border-radius: 2px;
+  transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
+}
+
+.clients-marquee-item:hover {
+  background: #fff;
+  border-color: rgba(201, 165, 92, 0.5);
+  transform: translateY(-3px);
+}
+
+.clients-marquee-item img {
+  display: block;
+  max-height: 64px;
+  max-width: 148px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  opacity: 0.95;
+  transition: opacity 0.3s ease;
+}
+
+.clients-marquee-item:hover img {
+  opacity: 1;
+}
+
+@media (max-width: 900px) {
+  .clients-section {
+    padding: 72px 0 64px !important;
+  }
+
+  .clients-section .eyebrow,
+  .clients-section .client-intro {
+    padding: 0 8vw !important;
+  }
+
+  .clients-section .client-intro {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+
+  .clients-section .client-intro h2 {
+    max-width: none;
+  }
+
+  .clients-section .client-intro p {
+    justify-self: start;
+    max-width: 42ch !important;
+  }
+
+  .clients-marquee {
+    padding: 4px 0;
+  }
+
+  .clients-marquee-group {
+    gap: 16px;
+    padding-right: 16px;
+  }
+
+  .clients-marquee-item {
+    width: 156px;
+    height: 92px;
+    padding: 16px 18px;
+  }
+
+  .clients-marquee-item img {
+    max-height: 52px;
+    max-width: 118px;
+  }
+
+  .clients-marquee-track {
+    animation-duration: 26s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clients-marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+    max-width: 100%;
+    justify-content: center;
+    gap: 14px;
+    padding: 0 8vw;
+  }
+
+  .clients-marquee-group:nth-child(n + 2) {
+    display: none;
+  }
+
+  .clients-marquee-group {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+    gap: 14px;
+  }
+
+  .clients-marquee {
+    mask-image: none;
+    -webkit-mask-image: none;
+    background: transparent;
+    border: 0;
+    padding: 0;
+  }
+}
+
+@keyframes clientsMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
