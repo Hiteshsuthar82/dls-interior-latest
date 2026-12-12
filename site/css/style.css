@@ -720,9 +720,9 @@ h2 em {
   flex: 0 0 auto;
   display: grid;
   place-items: center;
-  width: 200px;
-  height: 112px;
-  padding: 22px 28px;
+  width: 188px;
+  height: 108px;
+  padding: 12px 14px;
   background: #f7f4ee;
   border: 1px solid rgba(23, 21, 19, 0.08);
   border-radius: 2px;
@@ -737,8 +737,8 @@ h2 em {
 
 .clients-marquee-item img {
   width: auto;
-  max-width: 148px;
-  max-height: 72px;
+  max-width: 100%;
+  max-height: 84px;
   object-fit: contain;
   border-radius: 2px;
 }
@@ -1521,12 +1521,12 @@ body.lightbox-open {
   .clients-marquee-item {
     width: 156px;
     height: 92px;
-    padding: 16px 18px;
+    padding: 10px 12px;
   }
 
   .clients-marquee-item img {
-    max-width: 118px;
-    max-height: 52px;
+    max-width: 100%;
+    max-height: 70px;
   }
 }
 
