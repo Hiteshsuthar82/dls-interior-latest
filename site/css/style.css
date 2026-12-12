@@ -1212,17 +1212,24 @@ h2 em {
   stroke-width: 1;
 }
 
-.address {
+.addresses {
   display: flex;
-  gap: 70px;
+  flex-direction: column;
+  gap: 28px;
   margin-top: 80px;
   padding-top: 20px;
   border-top: 1px solid #39332d;
+}
+
+.address {
+  display: flex;
+  gap: 70px;
   font: 10px var(--font-mono);
   color: var(--muted);
 }
 
 .address span {
+  flex: 0 0 110px;
   color: var(--brass);
 }
 
