@@ -2,6 +2,24 @@
   "use strict";
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var mobileQuery = window.matchMedia("(max-width: 800px)");
+
+  /* Lock hero height once on mobile — avoids flicker when browser chrome hides */
+
+  function lockHeroHeight() {
+    if (!mobileQuery.matches) {
+      document.documentElement.style.removeProperty("--hero-height");
+      return;
+    }
+    var h = window.visualViewport ? Math.round(window.visualViewport.height) : window.innerHeight;
+    document.documentElement.style.setProperty("--hero-height", h + "px");
+  }
+
+  lockHeroHeight();
+  mobileQuery.addEventListener("change", lockHeroHeight);
+  window.addEventListener("orientationchange", function () {
+    setTimeout(lockHeroHeight, 300);
+  });
 
   /* Mobile menu ----------------------------------------------------------- */
 
@@ -29,7 +47,7 @@
       if (e.key === "Escape" && document.body.classList.contains("menu-open")) setMenuOpen(false);
     });
 
-    window.matchMedia("(max-width: 800px)").addEventListener("change", function (e) {
+    mobileQuery.addEventListener("change", function (e) {
       if (!e.matches) setMenuOpen(false);
     });
   }

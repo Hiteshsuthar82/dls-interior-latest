@@ -317,9 +317,8 @@ h2 em {
 /* Hero */
 .hero {
   position: relative;
-  /* dvh tracks the real mobile viewport; vh alone is taller than the visible area */
+  /* Prefer stable viewport units — dvh grows when mobile browser chrome hides and flickers */
   height: 100vh;
-  height: 100dvh;
   min-height: 700px;
   display: flex;
   align-items: flex-end;
@@ -1703,12 +1702,12 @@ body.lightbox-open {
     font-size: clamp(28px, 7.5vw, 36px);
   }
 
-  /* Home — keep headline + CTA inside the visible phone screen */
+  /* Home — svh only (not dvh) so height does not jump when the URL bar hides */
   .hero {
     height: auto;
     min-height: 100vh;
     min-height: 100svh;
-    min-height: 100dvh;
+    min-height: var(--hero-height, 100svh);
     padding: 96px 6vw 36px;
     box-sizing: border-box;
   }
