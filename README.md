@@ -54,3 +54,15 @@ Keep new photos under ~2400px wide; full-resolution camera files cause scroll ja
 
 Upload the contents of `site/` to any static host. Links use `about.html` style,
 so no rewrite rules are needed.
+
+### Link previews (WhatsApp / Facebook / Slack)
+
+Pages include Open Graph + Twitter Card tags pointing at `images/og-share.png`
+(1200×630, DLS logo on ivory). After deploy, change every `og:image` and
+`twitter:image` value to the **full HTTPS URL**, for example:
+
+`https://your-domain.com/images/og-share.png`
+
+Root-relative paths (`/images/og-share.png`) are already in the HTML; scrapers
+that resolve against the page URL may work, but WhatsApp is most reliable with
+an absolute URL. Re-scrape the link in [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) if an old preview is cached.
