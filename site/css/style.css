@@ -234,7 +234,6 @@ body:not(.dark-page) .header-cta:hover {
 /* Section headings */
 .section-title,
 .story-copy h2,
-.about-manifesto h2,
 .team-intro h1,
 .collection-strip h2,
 .dark-cta h2 {
@@ -250,8 +249,7 @@ h2 em {
 
 /* Card titles */
 .project-overlay h3,
-.team-card h3,
-.principle h3 {
+.team-card h3 {
   font: 400 22px / 1.2 var(--font-heading);
   letter-spacing: 0.01em;
 }
@@ -890,41 +888,105 @@ h2 em {
   object-fit: cover;
 }
 
-/* About */
-.about-manifesto {
-  background: var(--ivory);
+/* About — Who we are (Mission / Vision / Commitment pillars) */
+.about-who {
+  background:
+    linear-gradient(180deg, #f7f4ee 0%, var(--ivory) 42%, #f0ebe3 100%);
 }
 
-.about-manifesto h2 {
-  max-width: 980px;
+.about-who-head {
+  max-width: 720px;
+  margin-bottom: 72px;
 }
 
-.principles {
+.about-who-head h2 {
+  margin: 22px 0 20px;
+  font: 400 clamp(30px, 3.4vw, 46px) / 1.15 var(--font-heading);
+  letter-spacing: 0.005em;
+  color: var(--ink);
+}
+
+.about-who-lead {
+  margin: 0;
+  max-width: 58ch;
+  font: 400 15px / 1.85 var(--font-body);
+  color: #5c574f;
+}
+
+.about-pillars {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 5vw;
-  margin-top: 120px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px 3.5vw;
+  align-items: start;
 }
 
-.principle {
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
+.about-pillar-visual {
+  position: relative;
+  padding: 14px 10px 10px;
+  transition: transform 0.55s var(--ease-out);
 }
 
-.principle span {
-  font: 10px var(--font-mono);
-  color: #a78561;
+.about-pillar:hover .about-pillar-visual {
+  transform: translateY(-6px);
 }
 
-.principle h3 {
-  margin: 34px 0 12px;
+.about-pillar-media {
+  position: relative;
+  aspect-ratio: 3 / 4.1;
+  border-radius: 999px 999px 18px 18px;
+  overflow: hidden;
+  background: #ddd6c8;
 }
 
-.principle p {
-  max-width: 230px;
-  font-size: 12px;
-  line-height: 1.8;
-  color: #6f6961;
+.about-pillar-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.about-pillar-outline {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(152, 123, 91, 0.55);
+  border-radius: 999px 999px 22px 22px;
+  pointer-events: none;
+}
+
+.about-pillar-body {
+  position: relative;
+  margin-top: 34px;
+  padding-left: 22px;
+  border-left: 1.5px solid var(--brass);
+}
+
+.about-pillar-num {
+  display: block;
+  margin-bottom: 10px;
+  font: 400 42px / 0.9 var(--font-serif);
+  letter-spacing: -0.02em;
+  color: rgba(152, 123, 91, 0.72);
+}
+
+.about-pillar-body h3 {
+  margin: 0 0 14px;
+  font: 500 12px / 1.3 var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.about-pillar-body p {
+  margin: 0;
+  font: 400 13.5px / 1.8 var(--font-body);
+  color: #5c574f;
+}
+
+.about-mission-quote {
+  margin-top: 18px !important;
+  font: 400 20px / 1.35 var(--font-heading) !important;
+  letter-spacing: 0.01em;
+  color: var(--accent) !important;
 }
 
 .about-image-band {
@@ -1613,7 +1675,6 @@ body.lightbox-open {
 
   .section-title,
   .story-copy h2,
-  .about-manifesto h2,
   .team-intro h1,
   .collection-strip h2,
   .dark-cta h2 {
@@ -1676,13 +1737,36 @@ body.lightbox-open {
     margin-top: 50px;
   }
 
-  .principles {
-    display: block;
-    margin-top: 70px;
+  .about-who-head {
+    margin-bottom: 48px;
   }
 
-  .principle {
-    margin-bottom: 45px;
+  .about-who-head h2 {
+    font-size: clamp(28px, 7.5vw, 36px);
+  }
+
+  .about-who-lead {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .about-pillars {
+    grid-template-columns: 1fr;
+    gap: 56px;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .about-pillar-media {
+    aspect-ratio: 3 / 3.6;
+  }
+
+  .about-pillar-num {
+    font-size: 36px;
+  }
+
+  .about-mission-quote {
+    font-size: 18px !important;
   }
 
   .about-image-band {
