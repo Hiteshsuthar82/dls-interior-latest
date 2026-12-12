@@ -861,6 +861,12 @@ h2 em {
   background: var(--paper);
 }
 
+/* First section runs under the transparent header so header + intro share one color */
+.inner-page > .page-intro:first-child {
+  margin-top: -98px;
+  padding-top: calc(98px + 100px);
+}
+
 .dark-page .page-intro {
   background: #211d1a;
 }
@@ -1177,6 +1183,11 @@ h2 em {
 /* Contact */
 .contact-hero {
   padding: 150px 10vw 120px;
+}
+
+.inner-page > .contact-hero:first-child {
+  margin-top: -98px;
+  padding-top: calc(98px + 150px);
 }
 
 .contact-hero p {
@@ -1762,6 +1773,11 @@ body.lightbox-open {
     padding: 85px 8vw 70px;
   }
 
+  .inner-page > .page-intro:first-child {
+    margin-top: -76px;
+    padding-top: calc(76px + 85px);
+  }
+
   .page-intro-copy h1,
   .contact-hero h1 {
     margin: 22px 0 20px;
@@ -1849,6 +1865,11 @@ body.lightbox-open {
 
   .contact-hero {
     padding: 100px 8vw 80px;
+  }
+
+  .inner-page > .contact-hero:first-child {
+    margin-top: -76px;
+    padding-top: calc(76px + 100px);
   }
 
   .contact-grid {
