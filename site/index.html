@@ -1,36 +1,221 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#171513">
-    <meta name="description" content="DLS Interior — Architectural craft and bespoke furniture studio in Mumbai.">
-    <title>DLS Interior — Architectural Craft &amp; Bespoke Furniture</title>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171513">
+  <meta name="description" content="DLS Interior — Architectural craft and bespoke furniture studio in Mumbai.">
+  <title>DLS Interior — Architectural Craft &amp; Bespoke Furniture</title>
 
-    <link rel="icon" type="image/png" href="./assets/images/dls-icon.png">
-    <link rel="apple-touch-icon" href="./assets/images/dls-icon.png">
+  <link rel="icon" type="image/png" href="images/dls-icon.png">
+  <link rel="apple-touch-icon" href="images/dls-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Mono:wght@400;500&family=Marcellus&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap">
+  <script>document.documentElement.classList.add("js");</script>
+  <script defer src="js/main.js"></script>
+</head>
+<body class="dark-page">
 
-    <link rel="stylesheet" href="./assets/css/brand.css">
-    <link rel="stylesheet" href="./assets/css/typography.css">
-    <link rel="stylesheet" href="./assets/css/home.css">
-    <link rel="stylesheet" href="./assets/css/mobile-menu.css">
-    <link rel="stylesheet" href="./assets/css/practice-video.css">
-    <link rel="stylesheet" href="./assets/css/recent-projects.css">
-    <link rel="stylesheet" href="./assets/css/clients-marquee.css">
+  <header class="site-header">
+    <a class="brand-mark" href="index.html" aria-label="DLS Interior home">
+      <img class="brand-logo" src="images/dls-logo-light.png" alt="DLS Interiors" width="1108" height="448">
+    </a>
+    <nav class="desktop-nav" aria-label="Main">
+      <a href="index.html" class="active" aria-current="page">Home<span>01</span></a>
+      <a href="about.html">About<span>02</span></a>
+      <a href="projects.html">Projects<span>03</span></a>
+      <a href="team.html">Team<span>04</span></a>
+      <a href="contact.html">Contact<span>05</span></a>
+    </nav>
+    <a class="header-cta" href="https://wa.me/918200209826" target="_blank" rel="noreferrer">
+      Start a conversation
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+    </a>
+    <button class="mobile-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"></button>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+      <div class="mobile-nav-links">
+        <a href="index.html" class="active" aria-current="page">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="team.html">Team</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <a class="mobile-nav-cta" href="https://wa.me/918200209826" target="_blank" rel="noreferrer">Start a conversation <span aria-hidden="true">&#8599;</span></a>
+    </nav>
+    <div class="mobile-nav-backdrop" aria-hidden="true"></div>
+  </header>
 
-    <script defer src="./assets/js/bundle.js"></script>
-    <script defer src="./assets/js/mobile-menu.js"></script>
-    <script defer src="./assets/js/practice-video.js"></script>
-    <script defer src="./assets/js/recent-projects.js"></script>
-    <script defer src="./assets/js/clients-marquee.js"></script>
-    <script defer src="./assets/js/image-predecode.js"></script>
-  </head>
-  <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
-  </body>
+  <main>
+    <section class="hero">
+      <div class="hero-image">
+        <img src="images/photos/hero.jpg" alt="Layered walnut furniture in a warm interior" fetchpriority="high">
+        <div class="hero-image-shade"></div>
+      </div>
+      <div class="hero-content">
+        <h1>
+          <span class="line-mask"><span class="line">Spaces</span></span>
+          <span class="line-mask"><span class="line">with a</span></span>
+          <span class="line-mask"><span class="line serif-line">point of view.</span></span>
+        </h1>
+        <div class="hero-bottom">
+          <p>We shape considered interiors and enduring furniture for the way life is lived now.</p>
+          <a class="circle-link" href="projects.html" aria-label="View projects">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5H19V11"/><path d="M19 5L5 19"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="hero-index">© 2024 — DLS / 19°04′N 72°52′E</div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div>CRAFTED FOR LIVING <b>✦</b> MADE IN MUMBAI <b>✦</b> BUILT TO LAST <b>✦</b>&nbsp;</div>
+      <div>CRAFTED FOR LIVING <b>✦</b> MADE IN MUMBAI <b>✦</b> BUILT TO LAST <b>✦</b>&nbsp;</div>
+    </div>
+
+    <section class="practice-section" aria-label="Studio film">
+      <div class="practice-stage">
+        <svg class="practice-defs" width="0" height="0" aria-hidden="true">
+          <clipPath id="practice-frame-clip" clipPathUnits="objectBoundingBox">
+            <path transform="scale(0.0011628 0.0025641)" d="M150 50C350 25 600 5 780 2C835 0 857 30 857 80L855 300C854 360 830 385 770 388C560 392 300 392 70 380C25 377 2 350 2 300C2 230 10 150 40 105C65 70 100 55 150 50Z"/>
+          </clipPath>
+        </svg>
+        <div class="practice-frame">
+          <video class="practice-video" src="videos/section-video.mp4" muted loop playsinline preload="metadata" aria-label="DLS Interiors — a calm, considered living space"></video>
+        </div>
+        <svg class="practice-lines" viewBox="-40 -40 940 470" preserveAspectRatio="none" aria-hidden="true">
+          <path pathLength="100" style="--arc-delay: 0.35s" d="M28 98C58 62 108 44 196 36"/>
+          <path pathLength="100" style="--arc-delay: 0.53s" d="M628 -16C720 -20 800 -24 846 -18C884 -12 880 40 880 92L876 236"/>
+          <path pathLength="100" style="--arc-delay: 0.71s" d="M-16 278C-18 342 -6 382 58 393C98 399 140 401 172 402"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="feature-project section-pad-top">
+      <div class="feature-frame reveal">
+        <img src="images/photos/living.jpg" alt="Warm contemporary living room with sculptural furniture" loading="lazy" decoding="async">
+        <div class="image-caption"><span>The Nair Residence</span><span>Bandra, Mumbai — 2024</span></div>
+      </div>
+    </section>
+
+    <section class="recent-projects section-pad">
+      <h2 class="section-title reveal">Recent projects</h2>
+      <div class="recent-project-list reveal">
+        <a class="recent-project" href="project.html?id=nair-residence">
+          <div class="recent-project-media">
+            <img src="images/photos/living.jpg" alt="The Nair Residence" loading="lazy" decoding="async">
+            <span class="project-badge">Residential</span>
+            <span class="project-arrow" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </span>
+          </div>
+          <div class="recent-project-meta">
+            <h3>The Nair Residence</h3>
+            <p class="project-meta-row"><span>Residential / Bandra</span><span class="project-year">2024</span></p>
+          </div>
+        </a>
+        <a class="recent-project" href="project.html?id=monsoon-house">
+          <div class="recent-project-media">
+            <img src="images/photos/project.jpg" alt="Monsoon House" loading="lazy" decoding="async">
+            <span class="project-badge">Residential</span>
+            <span class="project-arrow" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </span>
+          </div>
+          <div class="recent-project-meta">
+            <h3>Monsoon House</h3>
+            <p class="project-meta-row"><span>Residential / Alibaug</span><span class="project-year">2023</span></p>
+          </div>
+        </a>
+        <a class="recent-project" href="project.html?id=grain-room">
+          <div class="recent-project-media">
+            <img src="images/photos/walnut.jpg" alt="The Grain Room" loading="lazy" decoding="async">
+            <span class="project-badge">Furniture</span>
+            <span class="project-arrow" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </span>
+          </div>
+          <div class="recent-project-meta">
+            <h3>The Grain Room</h3>
+            <p class="project-meta-row"><span>Furniture / Collection 03</span><span class="project-year">2024</span></p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="clients-section">
+      <h2 class="section-title reveal">Clients</h2>
+      <div class="clients-carousel reveal" aria-label="Client logos">
+        <div class="clients-track">
+          <div class="clients-item"><img src="images/clients/everest.png" alt="Everest" loading="lazy"></div>
+          <div class="clients-item"><img src="images/clients/shemaroo.png" alt="Shemaroo" loading="lazy"></div>
+          <div class="clients-item"><img src="images/clients/gagangiri.png" alt="Gagangiri" loading="lazy"></div>
+          <div class="clients-item"><img src="images/clients/golds-gym.png" alt="Gold's Gym" loading="lazy"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonial-section section-pad">
+      <div class="reveal">
+        <div class="testimonial-mark">“</div>
+        <blockquote>They understood that we didn’t want a showroom. We wanted a home with a point of view — and every detail feels like ours.</blockquote>
+        <div class="testimonial-byline">
+          <span></span>
+          <div><strong>Ananya Mehta</strong><small>Homeowner / Bandra, Mumbai</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="split-story section-pad">
+      <div class="story-image reveal">
+        <img src="images/photos/craft.jpg" alt="Close detail of handcrafted wood furniture" loading="lazy" decoding="async">
+      </div>
+      <div class="story-copy reveal" style="--delay: 0.15s">
+        <div class="eyebrow"><span></span>The detail is the design</div>
+        <h2>Good rooms are felt<br><em>before they are seen.</em></h2>
+        <p>From the first sketch to the final grain, our work is an exercise in restraint. We pair architectural clarity with the warmth of things made by hand.</p>
+        <a class="round-arrow" href="about.html" aria-label="About the studio">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="dark-cta">
+      <div class="reveal">
+        <div class="eyebrow"><span></span>Have a space in mind?</div>
+        <h2>Let’s make room<br><em>for better living.</em></h2>
+        <a class="light-link" href="contact.html">
+          Start a conversation
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <a class="brand-mark" href="index.html" aria-label="DLS Interior home">
+        <img class="brand-logo" src="images/dls-logo-light.png" alt="DLS Interiors" width="1108" height="448" loading="lazy">
+      </a>
+      <p>Architectural craft &amp; bespoke furniture studio.<br>Mumbai, India.</p>
+    </div>
+    <div class="footer-links">
+      <span>Explore</span>
+      <a href="projects.html">Projects</a>
+      <a href="about.html">About the studio</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-social">
+      <span>Follow along</span>
+      <a href="https://instagram.com/" target="_blank" rel="noreferrer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+        Instagram
+      </a>
+    </div>
+    <div class="footer-bottom"><span>© 2024 DLS Interior</span><span>Made with intention</span></div>
+  </footer>
+
+</body>
 </html>
