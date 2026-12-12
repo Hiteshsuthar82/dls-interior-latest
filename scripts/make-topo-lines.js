@@ -1,4 +1,4 @@
-// Generates site/assets/topo-lines.svg: soft wood-grain / contour line pattern.
+// Generates site/images/topo-lines.svg: soft wood-grain / contour line pattern.
 const fs = require("fs");
 const path = require("path");
 
@@ -82,6 +82,6 @@ for (let l = 1; l < LEVELS; l++) {
 }
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice"><path d="${paths.join("")}" fill="none" stroke="#d6c8b2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity=".5"/></svg>`;
-const out = path.join(__dirname, "..", "site", "assets", "images", "topo-lines.svg");
+const out = path.join(__dirname, "..", "site", "images", "topo-lines.svg");
 fs.writeFileSync(out, svg);
 console.log("wrote", out, (svg.length / 1024).toFixed(0) + "KB", paths.length, "paths");

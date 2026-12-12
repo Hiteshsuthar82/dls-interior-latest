@@ -678,55 +678,74 @@ h2 em {
   color: #6f6961;
 }
 
-/* Clients: stepped logo carousel */
+/* Clients: logo marquee */
 .clients-section {
   overflow: hidden;
   padding: 72px 0 64px;
-  background: #fff;
+  background: var(--ivory);
 }
 
 .clients-section .section-title {
-  margin: 0 0 40px;
+  margin: 0 0 36px;
   padding: 0 10vw;
-  color: var(--accent);
+  color: var(--ink);
 }
 
-.clients-carousel {
-  width: 100%;
-  padding: 0 10vw;
-}
-
-.clients-window {
+.clients-marquee {
+  position: relative;
   overflow: hidden;
-  /* Four logos fill four of five slots; the fifth stays empty until another logo is added. */
-  width: calc(((100vw - 20vw) / 5) * var(--client-slots, 4));
-  max-width: 100%;
+  padding: 8px 0 4px;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
 }
 
-.clients-track {
+.clients-marquee-track {
   display: flex;
   align-items: center;
   width: max-content;
-  will-change: transform;
+  animation: clientsMarquee 36s linear infinite;
 }
 
-.clients-item {
+.clients-marquee:hover .clients-marquee-track {
+  animation-play-state: paused;
+}
+
+.clients-marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+}
+
+.clients-marquee-item {
   flex: 0 0 auto;
-  /* Content width = 100vw - 10vw*2; five slots across */
-  width: calc((100vw - 20vw) / 5);
   display: grid;
   place-items: center;
-  box-sizing: border-box;
-  padding: 12px 16px;
-  min-height: 112px;
+  width: 200px;
+  height: 112px;
+  padding: 22px 28px;
+  background: #f7f4ee;
+  border: 1px solid rgba(23, 21, 19, 0.08);
+  border-radius: 2px;
+  transition: background 0.3s, border-color 0.3s, transform 0.3s;
 }
 
-.clients-item img {
-  display: block;
+.clients-marquee-item:hover {
+  background: #fff;
+  border-color: rgba(201, 165, 92, 0.5);
+  transform: translateY(-3px);
+}
+
+.clients-marquee-item img {
   width: auto;
-  max-width: 100%;
+  max-width: 148px;
   max-height: 72px;
   object-fit: contain;
+  border-radius: 2px;
+}
+
+@keyframes clientsMarquee {
+  to { transform: translateX(-50%); }
 }
 
 /* Testimonial */
@@ -1386,6 +1405,35 @@ body.lightbox-open {
     min-height: 0;
     aspect-ratio: 4 / 5;
   }
+
+  .clients-section .section-title {
+    margin-bottom: 28px;
+    padding: 0 8vw;
+  }
+
+  .clients-marquee {
+    padding: 4px 0;
+  }
+
+  .clients-marquee-track {
+    animation-duration: 26s;
+  }
+
+  .clients-marquee-group {
+    gap: 16px;
+    padding-right: 16px;
+  }
+
+  .clients-marquee-item {
+    width: 156px;
+    height: 92px;
+    padding: 16px 18px;
+  }
+
+  .clients-marquee-item img {
+    max-width: 118px;
+    max-height: 52px;
+  }
 }
 
 @media (max-width: 800px) {
@@ -1744,33 +1792,6 @@ body.lightbox-open {
   .footer-bottom {
     margin-top: 28px;
   }
-
-  .clients-section {
-    padding: 56px 0 48px;
-  }
-
-  .clients-section .section-title {
-    margin-bottom: 28px;
-    padding: 0 8vw;
-  }
-
-  .clients-carousel {
-    padding: 0 8vw;
-  }
-
-  .clients-window {
-    width: calc(((100vw - 16vw) / 5) * var(--client-slots, 4));
-  }
-
-  .clients-item {
-    width: calc((100vw - 16vw) / 5);
-    min-height: 88px;
-    padding: 8px 10px;
-  }
-
-  .clients-item img {
-    max-height: 56px;
-  }
 }
 
 /* 10. Reduced motion ----------------------------------------------------- */
@@ -1791,8 +1812,29 @@ body.lightbox-open {
     animation: none;
   }
 
-  .clients-track {
-    transform: none !important;
-    transition: none !important;
+  .clients-marquee {
+    padding: 0;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .clients-marquee-track {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    width: auto;
+    padding: 0 8vw;
+    animation: none;
+  }
+
+  .clients-marquee-group {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    padding-right: 0;
+  }
+
+  .clients-marquee-group:nth-child(n + 2) {
+    display: none;
   }
 }

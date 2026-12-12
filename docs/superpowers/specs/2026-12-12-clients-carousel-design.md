@@ -11,7 +11,7 @@ Replace the continuous logo marquee with a reference-like Clients section: white
 ## Requirements
 
 1. **Look:** White / near-white section; title **Clients** in Marcellus using `--accent`; logos flat on the background (no bordered cards).
-2. **Layout:** Single horizontal row. With four logos, one row is enough. Each logo slot is **1/5 of the visible track width** (same sizing as a five-logo row) so spacing stays consistent on desktop and mobile; empty space sits on the right until a fifth logo is added.
+2. **Layout:** Single horizontal row. With the current five logos, one row is enough. Each logo slot is **1/5 of the visible track width** so five logos fit on desktop and mobile.
 3. **Motion:** Every ~3s, the track advances by exactly one logo width with a short ease (~0.5s). One logo exits; one enters.
 4. **Loop:** Duplicate the logo list so the loop is seamless (reset without a visible jump when a full set has scrolled).
 5. **Accessibility:** Pause on hover/focus; disable auto-advance when `prefers-reduced-motion: reduce`. Keep meaningful `alt` text on the first (real) logo set only.
@@ -29,18 +29,9 @@ Stepped CSS `transform` carousel driven by a small helper in `js/main.js` (no ne
   - `.clients-carousel` (overflow hidden, aria-label)
   - `.clients-track` (flex row; translated by JS)
   - `.clients-item` wrappers around each `<img>`
-- List the real logos once in HTML. JS clones that set into the track for the infinite loop (so adding a logo is one HTML edit).
+- List the five real logos once in HTML. JS clones that set into the track for the infinite loop (so adding a logo is one HTML edit).
 
-Current logo set (files under `images/clients/`, replaced 2026-12-12):
-
-| File | Alt text |
-|------|----------|
-| `everest.png` | Everest |
-| `shemaroo.png` | Shemaroo |
-| `gagangiri.png` | Gagangiri |
-| `golds-gym.png` | Gold's Gym |
-
-`enom.png` is removed from the Clients section (asset may remain on disk unused). Several logos include baked brand backgrounds (navy, black, red pill); show them as provided with `object-fit: contain` in equal slots — do not recolor or force transparency.
+Current logos (unchanged): Everest, Shemaroo, Gagangiri, Gold's Gym, Enom under `images/clients/`.
 
 ## Styles (`site/css/style.css`)
 
@@ -71,7 +62,7 @@ Current logo set (files under `images/clients/`, replaced 2026-12-12):
 
 ## Verification
 
-- Desktop and ~390px mobile: four logos in one row at 20%-width slots; title matches accent styling.
+- Desktop and ~390px mobile: five logos visible in the row; title matches accent styling.
 - Auto-step advances one logo at a time; loop has no jump.
 - Hover pauses; reduced-motion shows static logos.
 - No horizontal page scroll; other home sections unchanged.

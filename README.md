@@ -1,6 +1,7 @@
 # DLS Interior — Website
 
-Static React site for DLS Interior (architectural craft & bespoke furniture studio, Mumbai).
+Plain HTML/CSS site for DLS Interior (architectural craft & bespoke furniture studio, Mumbai).
+No build step and no framework: edit the files and refresh.
 
 ## Run locally
 
@@ -9,38 +10,47 @@ npm start
 ```
 
 Opens on http://127.0.0.1:4173 (set `PORT` to change). Requires Node.js; no install step.
+You can also open `site/index.html` directly in a browser.
 
 ## Structure
 
 ```
-server.js                 Local static server (SPA fallback + video byte ranges)
+server.js                 Local static server (clean URLs + video byte ranges)
 scripts/
-  make-topo-lines.js      Regenerates assets/images/topo-lines.svg (npm run topo)
+  make-topo-lines.js      Regenerates images/topo-lines.svg (npm run topo)
 site/                     Deployable web root
-  index.html
-  assets/
-    js/bundle.js          Compiled React app (generated, do not hand-edit)
-    js/*.js               Enhancers layered on top of the app
-    css/*.css             Styles for those enhancers and site-wide typography
-    images/               Logos, favicon, background pattern
-    images/photos/        Project photography (web-sized, ~2400px)
-    images/clients/       Client logos for the home marquee
-    videos/               Home "practice" section video
+  index.html              Home
+  about.html
+  projects.html
+  team.html
+  contact.html
+  project.html            Project details template (project.html?id=nair-residence)
+  css/style.css           All styles, grouped by section (see the index at the top)
+  js/main.js              Mobile menu, scroll fade-ins, home video, hero parallax
+  js/project.js           Project list + details page rendering + image lightbox
+  images/                 Logos, favicon, background pattern
+  images/photos/          Project photography (web-sized, ~2400px)
+  images/clients/         Client logos for the home marquee
+  videos/                 Home section video
 ```
+
+The header and footer are repeated in each page; when changing navigation or
+contact details, update all five HTML files.
 
 ## Common edits
 
-| Change                    | Where                                                    |
-| ------------------------- | -------------------------------------------------------- |
-| Add a client logo         | Drop PNG in `images/clients/`, add it to `js/clients-marquee.js` |
-| Replace the section video | Overwrite `videos/section-video.mp4`                     |
-| Project years on Home     | `YEAR_BY_NAME` in `js/recent-projects.js`                |
-| Heading font / sizes      | `css/typography.css`                                     |
-| Logo sizes                | `css/brand.css`                                          |
+| Change                    | Where                                                           |
+| ------------------------- | --------------------------------------------------------------- |
+| Page text and images      | The matching `.html` file                                       |
+| Project details / gallery | `PROJECTS` list at the top of `js/project.js`; link cards to `project.html?id=<id>` |
+| Add a client logo         | Drop PNG in `images/clients/`, add an item to both marquee groups in `index.html` |
+| Replace the section video | Overwrite `videos/section-video.mp4`                            |
+| Colors and fonts          | `:root` variables at the top of `css/style.css`                 |
+| Fade-in on a new block    | Add `class="reveal"` (optional `style="--delay: 0.1s"`)         |
 
 Keep new photos under ~2400px wide; full-resolution camera files cause scroll jank.
 
 ## Deploy
 
-Upload the contents of `site/` to any static host and configure it to serve
-`index.html` for unknown paths (needed for `/about`, `/projects`, `/team`, `/contact`).
+Upload the contents of `site/` to any static host. Links use `about.html` style,
+so no rewrite rules are needed.

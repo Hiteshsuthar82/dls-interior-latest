@@ -16,22 +16,26 @@ const MIME = {
   ".mp4": "video/mp4",
 };
 
+const isFile = (file) => fs.existsSync(file) && fs.statSync(file).isFile();
+
+// "/" -> index.html, "/about" -> about.html, anything else must exist as-is
 function resolveFile(url) {
   const urlPath = decodeURIComponent(url.split("?")[0]);
   const file = path.join(ROOT, urlPath);
   if (!file.startsWith(ROOT)) return null;
-  const isFile = fs.existsSync(file) && fs.statSync(file).isFile();
-  // Unknown paths fall back to the SPA entry so client-side routes work
-  return isFile ? file : path.join(ROOT, "index.html");
+  const candidates = [file, path.join(file, "index.html"), file.replace(/[\\/]$/, "") + ".html"];
+  return candidates.find(isFile);
 }
 
 http
   .createServer((req, res) => {
-    const file = resolveFile(req.url || "/");
-    if (!file) {
+    const resolved = resolveFile(req.url || "/");
+    if (resolved === null) {
       res.writeHead(403);
       return res.end("Forbidden");
     }
+    const found = resolved !== undefined;
+    const file = found ? resolved : path.join(ROOT, "index.html");
 
     const size = fs.statSync(file).size;
     const headers = {
@@ -53,7 +57,7 @@ http
       return fs.createReadStream(file, { start, end }).pipe(res);
     }
 
-    res.writeHead(200, { ...headers, "Content-Length": size });
+    res.writeHead(found ? 200 : 404, { ...headers, "Content-Length": size });
     fs.createReadStream(file).pipe(res);
   })
   .listen(PORT, () => {
