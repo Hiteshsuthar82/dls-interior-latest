@@ -317,7 +317,9 @@ h2 em {
 /* Hero */
 .hero {
   position: relative;
+  /* dvh tracks the real mobile viewport; vh alone is taller than the visible area */
   height: 100vh;
+  height: 100dvh;
   min-height: 700px;
   display: flex;
   align-items: flex-end;
@@ -1233,8 +1235,21 @@ h2 em {
   color: var(--brass);
 }
 
-.address p {
+.address p,
+.address a {
   line-height: 1.8;
+  color: var(--muted);
+}
+
+.address a:hover,
+.address a:focus-visible {
+  color: var(--ivory);
+}
+
+.contact-map-links {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
 .contact-map {
@@ -1688,18 +1703,33 @@ body.lightbox-open {
     font-size: clamp(28px, 7.5vw, 36px);
   }
 
-  /* Home */
+  /* Home — keep headline + CTA inside the visible phone screen */
   .hero {
-    min-height: 670px;
-    padding: 0 6vw 58px;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    min-height: 100dvh;
+    padding: 96px 6vw 36px;
+    box-sizing: border-box;
   }
 
   .hero h1 {
-    font-size: 19vw;
+    font-size: clamp(48px, 14.5vw, 64px);
+    line-height: 0.88;
+  }
+
+  .hero h1 .line-mask {
+    height: 1.05em;
   }
 
   .hero-bottom {
-    margin-top: 35px;
+    margin-top: 28px;
+    gap: 18px;
+  }
+
+  .hero-bottom p {
+    max-width: 220px;
+    font-size: 11px;
   }
 
   .hero-index {
