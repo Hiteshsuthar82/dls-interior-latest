@@ -3,22 +3,52 @@
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var mobileQuery = window.matchMedia("(max-width: 800px)");
+  var hero = document.querySelector(".hero");
 
-  /* Lock hero height once on mobile — avoids flicker when browser chrome hides */
+  /* Hero: wait for fonts, then animate lines + lock mobile height once ------ */
 
   function lockHeroHeight() {
     if (!mobileQuery.matches) {
       document.documentElement.style.removeProperty("--hero-height");
       return;
     }
-    var h = window.visualViewport ? Math.round(window.visualViewport.height) : window.innerHeight;
+    /* Prefer layout viewport after load — visualViewport can be wrong on first paint */
+    var h = Math.round(window.innerHeight);
+    if (h < 200) return;
     document.documentElement.style.setProperty("--hero-height", h + "px");
   }
 
-  lockHeroHeight();
+  function startHero() {
+    if (hero) hero.classList.add("hero-animate");
+    requestAnimationFrame(function () {
+      requestAnimationFrame(lockHeroHeight);
+    });
+  }
+
+  function whenFontsReady(cb) {
+    if (document.fonts && document.fonts.ready) {
+      var done = false;
+      var finish = function () {
+        if (done) return;
+        done = true;
+        cb();
+      };
+      document.fonts.ready.then(finish);
+      /* Don't leave the hero stuck if fonts hang */
+      setTimeout(finish, 1200);
+    } else {
+      cb();
+    }
+  }
+
+  whenFontsReady(function () {
+    if (document.readyState === "complete") startHero();
+    else window.addEventListener("load", startHero, { once: true });
+  });
+
   mobileQuery.addEventListener("change", lockHeroHeight);
   window.addEventListener("orientationchange", function () {
-    setTimeout(lockHeroHeight, 300);
+    setTimeout(lockHeroHeight, 350);
   });
 
   /* Mobile menu ----------------------------------------------------------- */
@@ -92,7 +122,6 @@
 
   /* Hero parallax: image drifts down up to 120px as the hero scrolls away -- */
 
-  var hero = document.querySelector(".hero");
   var heroImage = hero && hero.querySelector(".hero-image");
 
   if (heroImage && !reduceMotion) {

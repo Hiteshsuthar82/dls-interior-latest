@@ -369,12 +369,18 @@ h2 em {
 
 .hero h1 .line {
   display: block;
-  animation: lineUp 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  /* Hidden until fonts are ready — avoids first-load clip with wrong font metrics */
+  transform: translateY(110%);
+  opacity: 0;
 }
 
-.hero h1 .line-mask:nth-child(1) .line { animation-delay: 0.35s; }
-.hero h1 .line-mask:nth-child(2) .line { animation-delay: 0.5s; }
-.hero h1 .line-mask:nth-child(3) .line { animation-delay: 0.65s; }
+.hero.hero-animate h1 .line {
+  animation: lineUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero.hero-animate h1 .line-mask:nth-child(1) .line { animation-delay: 0.15s; }
+.hero.hero-animate h1 .line-mask:nth-child(2) .line { animation-delay: 0.28s; }
+.hero.hero-animate h1 .line-mask:nth-child(3) .line { animation-delay: 0.4s; }
 
 .serif-line {
   font-style: italic;
@@ -382,8 +388,10 @@ h2 em {
 }
 
 @keyframes lineUp {
-  from { transform: translateY(110%); }
-  to { transform: translateY(0); }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 .hero-bottom {
@@ -1751,6 +1759,7 @@ body.lightbox-open {
     height: auto;
     min-height: 100vh;
     min-height: 100svh;
+    /* --hero-height set after load; avoid locking a bad first-paint value */
     min-height: var(--hero-height, 100svh);
     padding: 96px 6vw 36px;
     box-sizing: border-box;
@@ -1982,8 +1991,11 @@ body.lightbox-open {
   }
 
   .hero h1 .line,
+  .hero.hero-animate h1 .line,
   .marquee div {
     animation: none;
+    transform: none;
+    opacity: 1;
   }
 
   .clients-marquee {
